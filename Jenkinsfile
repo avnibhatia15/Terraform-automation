@@ -20,5 +20,11 @@ pipeline {
                 sh 'terraform --version'
             }
         }
+        stage('Terraform Format Check') {
+            steps {
+                echo 'Checking Terraform formatting'
+                sh 'terraform fmt -check -recursive'
+    }
+}
     }
 }
