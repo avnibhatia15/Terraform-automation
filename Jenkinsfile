@@ -2,7 +2,9 @@ pipeline {
     agent any
 
     options {
-        timestamps()
+    timestamps()
+    skipDefaultCheckout(true)
+}
     }
 
     stages {
