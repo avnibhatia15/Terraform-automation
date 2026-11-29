@@ -42,5 +42,14 @@ stage('Terraform Init') {
         }
     }
 }
+
+stage('Terraform Validate') {
+    steps {
+        echo 'Validating Terraform configuration'
+        dir('environments/dev') {
+            sh 'terraform validate'
+        }
+    }
+}
     }
 }
