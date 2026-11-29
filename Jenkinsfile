@@ -26,5 +26,21 @@ pipeline {
                 sh 'terraform fmt -check -recursive'
     }
 }
+stage('Terraform Init') {
+    steps {
+        echo 'Initializing Terraform'
+
+        withCredentials([
+            string(credentialsId: 'aws-access-key-id', variable: 'AWS_ACCESS_KEY_ID'),
+            string(credentialsId: 'aws-secret-access-key', variable: 'AWS_SECRET_ACCESS_KEY')
+        ]) {
+            dir('environments/dev') {
+                withEnv(['AWS_DEFAULT_REGION=ap-south-1']) {
+                    sh 'terraform init -input=false'
+                }
+            }
+        }
+    }
+}
     }
 }
