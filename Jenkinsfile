@@ -51,5 +51,14 @@ stage('Terraform Validate') {
         }
     }
 }
+
+stage('Checkov Security Scan') {
+    steps {
+        echo 'Scanning Terraform configuration for security issues'
+        dir('environments/dev') {
+            sh 'checkov -d . --framework terraform'
+        }
+    }
+}
     }
 }
